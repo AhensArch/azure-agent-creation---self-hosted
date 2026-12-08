@@ -1,0 +1,29 @@
+# Copy to terraform.tfvars and edit. Do NOT commit terraform.tfvars, *.pem or *.tfstate.
+
+# --- Sandbox ---------------------------------------------------------------
+# Find it with:  az group list --query "[].name" -o tsv
+resource_group_name   = "resource_group_name"
+create_resource_group = false
+
+# --- VM ---------------------------------------------------------------------
+vm_size = "Standard_D2s_v3"
+# Optional: allow SSH from your IP only (run: curl -s ifconfig.me )
+# ssh_allowed_cidr = "203.0.113.10/32"
+
+# --- Azure DevOps -----------------------------------------------------------
+# Create this pool under Organization settings > Agent pools before deployment.
+# The PAT owner must have permission to manage the selected pool.
+azdo_org_url = "https://dev.azure.com/your-org-name"
+azdo_pool    = "self-hosted"
+agent_name   = "sandbox-agent-01"
+
+# The PAT is passed via environment variable instead of this file:
+#   export TF_VAR_azdo_pat='xxxxxxxxxxxxxxxxxxxxxxxx'
+
+# --- Optional tool toggles (all default to true) ----------------------------
+# install_docker    = true
+# install_java      = true
+# install_dotnet    = true
+# install_nodejs    = true
+# install_terraform = true
+# install_k8s_tools = true

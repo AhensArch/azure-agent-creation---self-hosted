@@ -1,0 +1,25 @@
+# Save this as azure-pipelines.yml in your Azure DevOps repo and run it to
+# verify the agent can execute jobs and that its installed tools are available.
+trigger: none
+
+pool:
+  name: self-hosted      # Must match the manually created pool and Terraform azdo_pool.
+  # demands:
+  #   - Agent.Name -equals sandbox-agent-01
+
+steps:
+  - script: |
+      echo "Running on: $(Agent.Name) / $(Agent.OS)"
+      whoami
+      git --version
+      az version --query '"azure-cli"' -o tsv
+      docker --version && docker run --rm hello-world
+      node --version
+      python3 --version
+      java -version
+      mvn -version
+      dotnet --version
+      terraform version
+      kubectl version --client
+      helm version --short
+    displayName: Verify tools on self-hosted agent
